@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Portfolio — React Developer, Shopify Designer & Prompt Engineer" },
+      { title: "Prateek Sharma — React Developer, Shopify Designer & Prompt Engineer" },
       {
         name: "description",
         content:
@@ -72,14 +72,25 @@ function Nav() {
         <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest">
           {NAV.map((n) => (
             <a
-              key={n.id}
-              href={`#${n.id}`}
-              className={`transition-colors ${
-                active === n.id
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
+                key={n.id}
+                href={`#${n.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const section = document.getElementById(n.id);
+
+                  if (section) {
+                    const top =
+                      section.getBoundingClientRect().top + window.scrollY + 150;
+
+                    window.scrollTo({ top, behavior: "smooth" });
+                  }
+                }}
+                className={`transition-colors ${
+                  active === n.id
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
               {n.label}
             </a>
           ))}
@@ -210,40 +221,97 @@ function Stat({ k, v }: { k: string; v: string }) {
   );
 }
 
+const screenshots = import.meta.glob(
+  "../screenshots/*.{png,jpg,jpeg,webp}",
+  { eager: true, query: "?url", import: "default" }
+) as Record<string, string>;
+
 const WORKS = [
   {
     n: "01",
     title: "TenderGrid",
-    desc: "Tendergrid simplifies tendering with access to thousands of opportunities, automated alerts and corrigendum updates. We help bussinesses of all sizes to boost their chancesof wining contracts.",
-    tags: ["WebApp · ", "React+JS ·", "2025"],
+    desc: "A tender management platform designed to simplify tender discovery, tracking, and management.",
+    tags: ["WebApp", "React + JS"],
     link: "https://apps.growthgrids.com/tendergrid",
+    image: screenshots["../screenshots/tg.png"],
   },
   {
     n: "02",
-    title: "Bidgrid ",
-    desc: "The BidGrid, a platform that simplifies bid and procurement management.",
-    tags: ["WebApp · ", "React+TS · ", "2025"],
-    link: "https://yourwebsite.com",
+    title: "Bunaiwala",
+    desc: "An ethnic fashion e-commerce store showcasing women's traditional and contemporary clothing.",
+    tags: ["E-Commerce", "Shopify"],
+    link: "https://bunaiwala.com",
+    image: screenshots["../screenshots/bw.png"],
   },
   {
     n: "03",
-    title: "msRavinderKumar",
-    desc: "Trusted Dry Fly Ash Supply & Logistics Partner Across India. Delivering quality dry fly ash and reliable transportation solutions to leading cement and infrastructure projects nationwide since 2010.",
-    tags: ["Portfolio", "Wordpress", "2026"],
-    link: "https://msravinderkumar.com",
+    title: "P Paridhan",
+    desc: "An Indian fashion store featuring sarees, salwar suits, Rajputi poshak, kurtas, and fusion wear.",
+    tags: ["E-Commerce", "Website"],
+    link: "https://pparidhan.com",
+    image: screenshots["../screenshots/pp.png"],
   },
   {
     n: "04",
-    title: "Bunaiwala",
-    desc: "A place where designs come to life through careful craftsmanship and attention to detail. With vibrant colors, intricate embroidery, and signature mirror and lace work, every Bunaaiwalaa outfit is created to bring timeless elegance to your wardrobe.",
-    tags: ["E-Commerce", "Shopify", "2025"],
-    link: "https://bunaiwala.com",
+    title: "The Takeover",
+    desc: "A women's fashion e-commerce website featuring dresses, tops, shirts, robes, and everyday wear.",
+    tags: ["E-Commerce", "Website"],
+    link: "https://thetakeover.in",
+    image: screenshots["../screenshots/to.png"],
+  },
+  {
+    n: "05",
+    title: "Aquieen",
+    desc: "An e-commerce website for premium bathroom and kitchen fittings.",
+    tags: ["E-Commerce", "Website"],
+    link: "https://aquieen.com",
+    image: screenshots["../screenshots/aq.png"],
+  },
+  {
+    n: "06",
+    title: "Label Surabhi Raj",
+    desc: "A sustainable women's clothing brand focused on natural fabrics and thoughtful fashion.",
+    tags: ["E-Commerce", "Website"],
+    link: "https://labelsurabhiraj.com",
+    image: screenshots["../screenshots/sr.png"],
+  },
+  // {
+  //   n: "07",
+  //   title: "Jhalak",
+  //   desc: "A household care brand offering laundry detergents, fabric care, dishwashing, and cleaning products.",
+  //   tags: ["Website", "Web Design"],
+  //   link: "https://thebrilliantlabs.co.in",
+  //   image:
+  //     "https://image.thum.io/get/width/1200/crop/800/https://thebrilliantlabs.co.in",
+  // },
+  {
+    n: "07",
+    title: "Bye Bye Chemical",
+    desc: "A natural, chemical-free kitchen oil brand promoting safer, healthier, and more sustainable household choices.",
+    tags: ["Website", "Web Design"],
+    link: "https://byebyechemical.com",
+    image: screenshots["../screenshots/bb.png"],
+  },
+  {
+    n: "08",
+    title: "Mohati",
+    desc: "A jewellery brand offering rings, earrings, necklaces, bangles, and traditional designs.",
+    tags: ["E-Commerce", "Website"],
+    link: "https://mohati.in",
+    image: screenshots["../screenshots/mj.png"],
+  },
+  {
+    n: "9",
+    title: "Krishaz",
+    desc: "A fashion jewellery wholesale store featuring oxidised silver, Kashmiri brass, Kundan, earrings, bangles, and necklaces.",
+    tags: ["E-Commerce", "Website"],
+    link: "https://krishaz.com",
+    image: screenshots["../screenshots/kw.png"],
   },
 ];
 
-function Work() {
-  const [openItem, setOpenItem] = useState<string | null>(null);
 
+function Work() {
   return (
     <section
       id="work"
@@ -253,98 +321,99 @@ function Work() {
         <SectionLabel index="03" title="Selected Work" />
 
         <p className="font-serif text-3xl md:text-5xl leading-tight max-w-3xl mb-20 text-balance">
-          Four projects I keep returning to —{" "}
+          Selected projects and digital experiences —{" "}
           <span className="text-muted-foreground">
-            each one a quiet argument for the kind of work I want to make next.
+            built with a focus on design, functionality, and detail.
           </span>
         </p>
 
-        <ul className="border-t border-hairline">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {WORKS.map((w) => (
-            <WorkRow
-              key={w.n}
-              {...w}
-              open={openItem === w.n}
-              onToggle={() =>
-                setOpenItem(openItem === w.n ? null : w.n)
-              }
-            />
+            <WorkCard key={w.n} {...w} />
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
 }
 
-function WorkRow({
+
+function WorkCard({
   n,
   title,
   desc,
   tags,
   link,
-  open,
-  onToggle,
+  image,
 }: {
   n: string;
   title: string;
   desc: string;
   tags: string[];
   link: string;
-  open: boolean;
-  onToggle: () => void;
+  image: string;
 }) {
   return (
-    <li className="border-b border-hairline group">
-      <button
-        onClick={onToggle}
-        className="w-full text-left py-8 md:py-10 flex items-baseline gap-6 md:gap-12 hover:px-4 transition-all duration-500"
+    <article className="group bg-background border border-hairline rounded-xl overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 hover:bg-foreground hover:text-background">
+
+      {/* Website Preview */}
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative block overflow-hidden mx-4 mt-4 rounded-lg aspect-[16/9] bg-muted"
       >
-        <span className="font-mono text-xs text-muted-foreground">
-          {n}
+        <img
+          src={image}
+          alt={`${title} website homepage`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
+
+        <span className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-background text-foreground flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+          ↗
         </span>
+      </a>
 
-        <span className="font-serif text-3xl md:text-5xl flex-1 group-hover:italic group-hover:text-accent transition-all">
-          {title}
-        </span>
+      {/* Project Details */}
+      <div className="p-5 md:p-8 flex flex-col flex-1">
 
-        <span className="hidden md:flex gap-3 text-xs font-mono uppercase tracking-widest text-muted-foreground">
-          {tags.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </span>
+        <div className="flex items-center justify-between mb-6">
+          <span className="font-mono text-xs text-muted-foreground group-hover:text-background/50">
+            {n}
+          </span>
 
-        <span className="font-mono text-xl text-muted-foreground w-6 text-right">
-          {open ? "—" : "+"}
-        </span>
-      </button>
-
-      <div
-        className={`grid transition-all duration-700 ease-out ${
-          open
-            ? "grid-rows-[1fr] opacity-100"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="pb-10 md:pl-24 max-w-2xl">
-            <p className="text-lg text-muted-foreground text-pretty mb-6">
-              {desc}
-            </p>
-
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-hairline px-5 py-3 text-sm uppercase tracking-widest font-mono hover:bg-foreground hover:text-background transition-all duration-300"
-            >
-              Visit Website →
-            </a>
-          </div>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground group-hover:text-background/50">
+            Selected Work
+          </span>
         </div>
+
+        <h3 className="font-serif text-3xl md:text-4xl tracking-tight mb-4 group-hover:italic">
+          {title}
+        </h3>
+
+        <p className="text-sm leading-relaxed text-muted-foreground group-hover:text-background/70 flex-1">
+          {desc}
+        </p>
+
+        <div className="flex flex-wrap gap-2 mt-8 pt-5 border-t border-hairline group-hover:border-background/20">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground group-hover:text-background/60"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
       </div>
-    </li>
+    </article>
   );
 }
+
 
 function Process() {
   const steps = [
